@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Plan Tool - Roi Weinberg</title>
 <style>
   @font-face {
@@ -234,6 +235,25 @@
   @media (prefers-reduced-motion: no-preference){
     .lightbox img{ animation: lightbox-in .15s ease; }
     @keyframes lightbox-in{ from{ opacity:0; transform: scale(.98); } to{ opacity:1; transform: scale(1); } }
+  }
+
+  /* MOBILE */
+  html{ -webkit-text-size-adjust: 100%; }
+  @media (max-width: 640px){
+    .wrap{ padding: 28px 20px 64px; }
+    .back{ margin-bottom: 28px; }
+    h1.title{ font-size: 28px; margin-bottom: 24px; }
+    .tldr{ font-size: 18px; line-height: 1.6; margin-bottom: 32px; }
+    figure{ margin-bottom: 40px; }
+    hr.rule{ margin-bottom: 32px; }
+    h2.section{ font-size: 24px; margin-bottom: 16px; }
+    h3.stage{ font-size: 20px; margin: 32px 0 12px; }
+    h4.minor{ font-size: 17px; }
+    section{ margin-bottom: 40px; }
+    section p, ul.outcomes li, ol.ranked li{ font-size: 17px; line-height: 1.6; }
+    ol.ranked{ padding-left: 24px; }
+    div[style*="grid-template-columns"]{ grid-template-columns: 1fr !important; margin-bottom: 40px !important; }
+    footer{ flex-wrap: wrap; gap: 8px; }
   }
 </style>
 <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
