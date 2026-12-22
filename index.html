@@ -110,7 +110,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 60px;
     padding: 22px 0;
     border-top: 1px solid var(--border);
     text-decoration: none;
@@ -123,8 +123,8 @@
 
   .thumb{
     position: relative;
-    width: 256px;
-    height: 144px;
+    width: 360px;
+    height: 202.5px;
     flex-shrink: 0;
     order: 2;
     background: var(--bg);
@@ -141,19 +141,29 @@
   .cap{ order: 1; }
   .cap h3{
     font-weight: 400; font-size: 24px; line-height:1.35;
-    color: var(--ink-soft);
+    color: var(--ink);
     margin: 0;
     transition: color .15s ease;
   }
   .item:hover .cap h3{ color: var(--ink); }
   .cap .subtitle{
     font-size: 18px; line-height:1.4;
-    color: var(--ink-faint);
+    color: var(--ink-soft);
     margin: 6px 0 0;
   }
 
+  .cap .more{
+    display: inline-block;
+    margin-top: 32px;
+    font-size: 18px; line-height: 1.2;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--border-strong);
+    padding-bottom: 2px;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .item:hover .cap .more{ color: var(--ink); border-bottom-color: var(--ink); }
+
   footer{
-    border-top: 1px solid var(--border);
     margin-top: 96px;
     padding-top: 22px;
     display:flex; justify-content:space-between; align-items:center;
@@ -176,6 +186,7 @@
     .cap{ order: 1; }
     .cap h3{ font-size: 21px; color: var(--ink); }
     .cap .subtitle{ font-size: 16px; margin-top: 4px; }
+    .cap .more{ font-size: 16px; }
     footer{ margin-top: 56px; }
   }
 </style>
@@ -205,6 +216,7 @@
       <div class="cap">
         <h3>Klaudia AI SRE</h3>
         <p class="subtitle">Turning fragmented AI features into a persistent, side-by-side SRE assistant.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
@@ -215,6 +227,7 @@
       <div class="cap">
         <h3>Agentic DesignOps</h3>
         <p class="subtitle">Building a design-token system by reading the live repo first.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
@@ -225,6 +238,7 @@
       <div class="cap">
         <h3>Service Overview Tab</h3>
         <p class="subtitle">Redesigning Komodor’s most-used screen around real navigation data.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
@@ -235,6 +249,7 @@
       <div class="cap">
         <h3>The Plan Tool</h3>
         <p class="subtitle">Designing trust into an AI-driven remediation workflow.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
@@ -245,6 +260,7 @@
       <div class="cap">
         <h3>Reliability Violations</h3>
         <p class="subtitle">Grouping cluster issues by impact, with a shell that stays consistent and a core that adapts.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
@@ -255,6 +271,7 @@
       <div class="cap">
         <h3>Auto Remediation</h3>
         <p class="subtitle">An early self-healing experiment that shaped how we thought about trust and control since.</p>
+        <span class="more">Read more →</span>
       </div>
     </a>
 
