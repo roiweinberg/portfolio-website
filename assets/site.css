@@ -1,0 +1,134 @@
+/* Shared styles for the redesigned site (home + case studies) */
+:root{
+  --bg: #ffffff;
+  --title: #101418;
+  --body: #202122;
+  --rule: #A2A7AF;
+  --thumb-bg: #f4f4f4;
+  --thumb-border: #757575;
+}
+
+*{ box-sizing: border-box; }
+html{ -webkit-text-size-adjust: 100%; }
+html,body{ margin: 0; padding: 0; }
+body{
+  background: var(--bg);
+  color: var(--body);
+  font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-size: 18px;
+  line-height: 28px;
+  -webkit-font-smoothing: antialiased;
+}
+a{ color: inherit; }
+
+/* Page load animation (same behaviour as v1) */
+@keyframes page-in{ from{ opacity: 0; transform: translateY(12px); } to{ opacity: 1; transform: none; } }
+body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) both; }
+@media (prefers-reduced-motion: reduce){ body{ animation: none; } }
+
+/* Layout: 968px column with 64px side padding, sections separated by full-bleed rules */
+.page{
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+  padding: 64px 0;
+}
+.section{
+  width: 100%;
+  max-width: 968px;
+  margin: 0 auto;
+  padding: 0 64px;
+}
+.rule{
+  width: 100%;
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* Type */
+.h2{ font-size: 30px; line-height: 50px; font-weight: 700; color: var(--title); margin: 0; }
+.h3{ font-size: 24px; line-height: 40px; font-weight: 700; color: var(--title); margin: 0; }
+.lead{ font-size: 24px; line-height: 40px; font-weight: 400; margin: 0; }
+.lead + .lead{ margin-top: 40px; }
+.lead strong{ font-weight: 700; }
+.t24{ font-size: 24px; line-height: 40px; margin: 0; }
+
+/* Title block */
+.title .name{ font-size: 24px; line-height: 40px; font-weight: 700; color: var(--title); margin: 0; }
+.title .links{ display: flex; gap: 16px; font-size: 24px; line-height: 40px; }
+.title .links a{ text-decoration: underline; text-decoration-style: solid; text-underline-offset: 45%; text-decoration-thickness: from-font; }
+.title .links a{ position: relative; }
+.title .links a:hover{ color: var(--title); text-decoration-line: none; }
+/* custom wave: thinner stroke + more pronounced amplitude than the native wavy underline */
+.title .links a:hover::after{
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -3px;
+  height: 6px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M0 3 Q2 -0.5 4 3 T8 3' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center / 8px 6px;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M0 3 Q2 -0.5 4 3 T8 3' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") repeat-x left center / 8px 6px;
+}
+
+/* Selected work */
+.work{ display: flex; flex-direction: column; gap: 32px; }
+.work-head{ display: flex; flex-direction: column; gap: 8px; }
+.case{
+  display: flex;
+  gap: 64px;
+  align-items: flex-start;
+  text-decoration: none;
+  color: inherit;
+}
+.case .texts{ flex: 1 0 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.case .texts .h3{ transition: opacity .15s ease; }
+.case .texts p{ font-size: 24px; line-height: 40px; margin: 0; }
+.thumb{
+  position: relative;
+  flex: none;
+  width: 462px;
+  height: 300px;
+  overflow: hidden;
+  background: var(--thumb-bg);
+  border: 1px solid var(--thumb-border);
+  border-radius: 16px;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.case:hover .thumb{ border-color: var(--title); }
+.case:hover .texts .h3{ text-decoration: underline; text-underline-offset: 25%; text-decoration-thickness: 1px; }
+.thumb img{ position: absolute; display: block; max-width: none; object-fit: cover; pointer-events: none; }
+/* crops taken from the Figma thumbnails (percent of the 462x300 frame) */
+.thumb--klaudia img{ left: -57.47%; top: -42.33%; width: 169.91%; height: 270.67%; }
+.thumb--service img,
+.thumb--resource img{ left: -.11%; top: -.33%; width: 100%; height: 100%; }
+.thumb--agentic img{ left: -.11%; top: -.33%; width: 122.73%; height: 100%; }
+.thumb--reliability img{ left: -82.36%; top: -34.67%; width: 236.36%; height: 291.33%; }
+
+/* Footer */
+.footer{ font-size: 18px; line-height: 28px; }
+
+/* Scroll reveal (same behaviour as v1: only when JS is available) */
+.js .reveal{ opacity: 0; transform: translateY(16px); transition: opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1); }
+.js .reveal.in-view{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){ .js .reveal{ opacity: 1; transform: none; transition: none; } }
+
+/* Mobile */
+@media (max-width: 860px){
+  .case{ gap: 32px; }
+  .thumb{ width: 45%; height: auto; aspect-ratio: 462 / 300; }
+}
+@media (max-width: 640px){
+  .page{ gap: 40px; padding: 40px 0; }
+  .section{ padding: 0 20px; }
+  .lead{ font-size: 20px; line-height: 32px; }
+  .lead + .lead{ margin-top: 32px; }
+  .h2{ font-size: 22px; line-height: 36px; }
+  .title .name, .title .links, .case .texts p, .h3{ font-size: 20px; line-height: 32px; }
+  .work{ gap: 28px; }
+  .case{ flex-direction: column-reverse; gap: 16px; align-items: stretch; }
+  .thumb{ width: 100%; }
+  .footer{ font-size: 16px; }
+}
