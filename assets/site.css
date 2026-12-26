@@ -100,6 +100,9 @@ body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) backwards; } /* backwar
 .case:hover .thumb{ border-color: var(--title); }
 .case:hover .texts .h3{ text-decoration: underline; text-underline-offset: 25%; text-decoration-thickness: 1px; }
 .thumb img{ position: absolute; display: block; max-width: none; object-fit: cover; pointer-events: none; }
+.thumb img{ transform: scale(1); transition: transform .5s cubic-bezier(.22,.61,.36,1); will-change: transform; }
+.case:hover .thumb img, .case:focus-visible .thumb img{ transform: scale(1.05); }
+@media (prefers-reduced-motion: reduce){ .thumb img{ transition: none; } .case:hover .thumb img, .case:focus-visible .thumb img{ transform: none; } }
 /* crops taken from the Figma thumbnails (percent of the 462x300 frame) */
 .thumb--klaudia img{ left: -57.47%; top: -42.33%; width: 169.91%; height: 270.67%; }
 .thumb--service img,
