@@ -231,3 +231,9 @@ body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) backwards; } /* backwar
 .trail .chip{ background: #fff; border-radius: 8px; padding: 12px 20px; font-size: 18px; line-height: 28px; white-space: nowrap; }
 .trail .arrow{ font-size: 18px; line-height: 28px; }
 @media (max-width: 640px){ .trail{ padding: 20px; gap: 10px; } .trail .chip{ padding: 8px 14px; } }
+
+/* Trail: stack vertically on small screens so arrows never dangle at a line end */
+@media (max-width: 640px){
+  .trail{ flex-direction: column; gap: 6px; }
+  .trail .arrow{ display: inline-block; transform: rotate(90deg); }
+}
