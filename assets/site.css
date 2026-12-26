@@ -214,3 +214,10 @@ body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) backwards; } /* backwar
 .carousel-dot{ width: 8px; height: 8px; padding: 0; border-radius: 50%; border: 0; background: var(--rule); cursor: pointer; transition: background .15s ease, transform .15s ease; }
 .carousel-dot[aria-current="true"]{ background: var(--title); transform: scale(1.25); }
 @media (prefers-reduced-motion: reduce){ .carousel-track{ scroll-behavior: auto; } }
+
+/* Agentic DesignOps additions */
+.para .sub p + p{ margin-top: 18px; }
+.visual.visual--pad{ padding-top: 20px; }
+.visual .crop{ position: relative; width: 100%; max-width: 568px; aspect-ratio: 568 / 524; border-radius: 32px; overflow: hidden; }
+.visual .crop img{ position: absolute; max-width: none; width: 143.49%; height: 129.77%; left: -18.13%; top: -18.51%; }
+@media (max-width: 640px){ .visual .crop{ border-radius: 20px; } }
