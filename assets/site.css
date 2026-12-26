@@ -23,7 +23,7 @@ a{ color: inherit; }
 
 /* Page load animation (same behaviour as v1) */
 @keyframes page-in{ from{ opacity: 0; transform: translateY(12px); } to{ opacity: 1; transform: none; } }
-body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) both; }
+body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) backwards; } /* backwards, not both: a held transform would break position:fixed (lightbox) */
 @media (prefers-reduced-motion: reduce){ body{ animation: none; } }
 
 /* Layout: 968px column with 64px side padding, sections separated by full-bleed rules */
@@ -132,3 +132,64 @@ body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) both; }
   .thumb{ width: 100%; }
   .footer{ font-size: 16px; }
 }
+
+/* ---------- Case study pages ---------- */
+:root{ --muted: #a2a7af; }
+
+.back{ font-size: 18px; line-height: 28px; color: var(--muted); text-decoration: none; display: inline-block; transition: color .15s ease; }
+.back:hover{ color: var(--title); }
+
+.cs-intro .h2{ margin: 0; }
+.cs-intro p{ font-size: 24px; line-height: 40px; margin: 0; }
+
+.content{ display: flex; flex-direction: column; gap: 32px; }
+
+.card{
+  display: flex; flex-direction: column; gap: 8px;
+  border: 1px solid var(--rule);
+  border-radius: 24px;
+  padding: 32px;
+}
+.card .h3{ margin: 0; }
+.card p{ margin: 0; }
+
+.para{ display: flex; flex-direction: column; gap: 8px; }
+.para .h3{ margin: 0; }
+.para p, .card p, .para ul, .para .sub p{ font-size: 18px; line-height: 28px; margin: 0; }
+.prose p + p{ margin-top: 18px; }
+.prose p + ul{ margin-top: 18px; }
+.para strong, .card strong{ font-weight: 700; }
+.para ul{ padding-left: 27px; list-style: disc; }
+
+.sub{ display: flex; flex-direction: column; }
+.sub:first-of-type{ padding-top: 16px; }
+.sub .h4{ font-size: 20px; line-height: 32px; font-weight: 700; color: var(--body); margin: 0; }
+.sub .visual{ padding: 24px 0; }
+
+.visual{ margin: 0; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+.visual img{ display: block; width: 100%; height: auto; cursor: zoom-in; }
+.visual.round img{ border-radius: 24px; }
+.visual figcaption{ font-size: 14px; line-height: 20px; opacity: .5; }
+
+.footer--muted{ color: var(--muted); opacity: .8; }
+
+/* image scroll reveal + lightbox (same behaviour as v1) */
+.js .visual img{ opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,.61,.36,1), transform .8s cubic-bezier(.22,.61,.36,1); will-change: opacity, transform; }
+.js .visual img.in-view{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){ .js .visual img{ opacity: 1; transform: none; transition: none; } }
+
+.lightbox{ position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; padding: 40px; z-index: 1000; cursor: zoom-out; }
+.lightbox.active{ display: flex; }
+.lightbox img{ max-width: 100%; max-height: 100%; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+@media (prefers-reduced-motion: no-preference){ .lightbox img{ animation: lightbox-in .15s ease; } @keyframes lightbox-in{ from{ opacity: 0; transform: scale(.98); } to{ opacity: 1; transform: none; } } }
+
+@media (max-width: 640px){
+  .cs-intro p{ font-size: 20px; line-height: 32px; }
+  .card{ padding: 20px; border-radius: 16px; }
+  .visual.round img{ border-radius: 16px; }
+  .lightbox{ padding: 16px; }
+}
+
+/* Images side by side */
+.visual-row{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 640px){ .visual-row{ grid-template-columns: 1fr; gap: 8px; } }
