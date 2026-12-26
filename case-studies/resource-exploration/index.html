@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Komodor resource explorer - Roi Weinberg</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<main class="page">
+
+  <nav class="section"><a class="back" href="/">← Selected work</a></nav>
+
+  <header class="section cs-intro">
+    <h1 class="h2">Komodor resource explorer</h1>
+    <p>Expanding Komodor’s MVP to enable visibility into the full range of Kubernetes resources</p>
+  </header>
+
+  <article class="section content">
+
+    <section class="para">
+      <h2 class="h3">Background</h2>
+      <hr class="rule">
+      <div class="prose">
+        <p>Komodor’s MVP was built as a platform to monitor and track changes in the users’ Kubernetes applications (Deployments, StatefulSets and DaemonSets) with the goal to support the left shift movement among developers.</p>
+        <p>The MVP rested on one assumption: if something is wrong, the service changed. So each service got a timeline of its changes. It later became clear that understanding what happened also takes visibility into other areas of the cluster. That meant far more to explore, and a new way to navigate it.</p>
+      </div>
+    </section>
+
+    <figure class="visual">
+      <img src="img/early-service-view.png" width="4096" height="2393" alt="The early service view: a timeline for each service, with top bar navigation">
+      <figcaption>The early service view: a timeline for each service, with top bar navigation</figcaption>
+    </figure>
+
+    <section class="para">
+      <h2 class="h3">Problem and insight</h2>
+      <hr class="rule">
+      <p>The market changed. Kubernetes adoption grew around the world, and clusters became much bigger than expected. Looking only into a very specific subset of resources was no longer enough for our more advanced user persona (the DevOps).</p>
+
+      <div class="sub sub--gap">
+        <h3 class="h4">A typical case</h3>
+        <p>A service starts failing, but its timeline shows no change. The cause is its node, which is under memory pressure and evicting pods. To see that, you have to leave the service and look at the cluster around it.</p>
+        <p>The original path was mostly a straight line to the service, then to its timeline.</p>
+      </div>
+
+      <div class="sub sub--gap sub--pb">
+        <h3 class="h4">Kubernetes investigations are never linear.</h3>
+        <p>One resource leads to many others, and any of them can be the next clue. There is no single path to design for.</p>
+      </div>
+
+      <div class="card card--tight">
+        <h3 class="h3">The insight</h3>
+        <p>People need the freedom to wander and a reliable way back.</p>
+      </div>
+    </section>
+
+    <section class="para">
+      <h2 class="h3">Solution and polish</h2>
+      <hr class="rule">
+      <p>We needed to allow exploration of every Kubernetes resource, not only services. So we added a dedicated Explore section, divided by resource type.</p>
+
+      <div class="sub sub--gap">
+        <h3 class="h4">Explore: the cluster by resource type</h3>
+        <p>Supporting all Kubernetes resources changed three things:</p>
+        <ol>
+          <li><strong>Navigation:</strong> the platform had to make room for exploring resources alongside services.</li>
+          <li><strong>Resource tables:</strong> each resource type got a table as its starting point.</li>
+          <li><strong>Drawer behavior:</strong> a resource opens over its table, so you can drill down and still get back.</li>
+        </ol>
+        <p><strong>Services stayed first among equals.</strong> We kept them as the preferred element of the platform, and the Services grid stayed. Every other resource became available alongside them, in the resource tables.</p>
+      </div>
+    </section>
+
+    <figure class="visual">
+      <img src="img/navigation-before-after.png" width="1984" height="1146" alt="Navigation before (top tabs) and after (side menu by resource type)">
+      <figcaption>Navigation before (top tabs) and after (side menu by resource type)</figcaption>
+    </figure>
+    <figure class="visual">
+      <img src="img/resource-tables.png" width="3344" height="2042" alt="Resource tables with the new side navigation and filters">
+      <figcaption>Resource tables: the new side navigation and filters</figcaption>
+    </figure>
+
+    <section class="para">
+      <div class="sub sub--gap">
+        <h3 class="h4">Drawers over pages</h3>
+        <p>One resource leads to many others, and any of them can be the next clue. There is no single path to design for.</p>
+      </div>
+    </section>
+
+    <figure class="visual">
+      <div class="trail" role="img" aria-label="Pods table, then Pod, then Node, then Another pod">
+        <span class="chip">Pods table</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="chip">Pod</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="chip">Node</span><span class="arrow" aria-hidden="true">→</span>
+        <span class="chip">Another pod</span>
+      </div>
+      <figcaption>The trail records the route taken, not a hierarchy</figcaption>
+    </figure>
+
+    <figure class="visual">
+      <img src="img/resource-drawer.png" width="3344" height="2042" alt="A resource drawer open over the table, linking to related resources">
+      <figcaption>The drawer opens over the table and links to related resources</figcaption>
+    </figure>
+
+    <section class="para">
+      <h2 class="h3">Impact and what’s next</h2>
+      <hr class="rule">
+      <div class="sub sub--gap">
+        <h3 class="h4">Navigation</h3>
+        <p>The new navigation became a base for structuring additional features and capabilities in the platform.</p>
+      </div>
+      <div class="sub sub--gap">
+        <h3 class="h4">Exploration</h3>
+        <p>Segmenting resources let us measure which ones drew the most interest, giving us data on where to invest more time.</p>
+      </div>
+    </section>
+
+  </article>
+
+  <nav class="section"><a class="back" href="/">← Selected work</a></nav>
+
+  <hr class="rule">
+
+  <footer class="section footer footer--muted">© Roi Weinberg 2026</footer>
+
+</main>
+<script src="/assets/site.js"></script>
+</body>
+</html>
