@@ -98,12 +98,7 @@ body{ animation: page-in .7s cubic-bezier(.22,.61,.36,1) backwards; } /* backwar
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .case:hover .thumb{ border-color: var(--title); }
-/* wavy underline on hover - same wave as the Resume / LinkedIn links; works across wrapped lines */
-.case .h3 .t{ padding-bottom: 5px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.case:hover .h3 .t,
-.case:focus-visible .h3 .t{
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='6' viewBox='0 0 8 6'%3E%3Cpath d='M0 3 Q2 -0.5 4 3 T8 3' fill='none' stroke='%23101418' stroke-width='1'/%3E%3C/svg%3E") repeat-x left bottom / 8px 6px;
-}
+.case:hover .texts .h3{ text-decoration: underline; text-underline-offset: 25%; text-decoration-thickness: 1px; }
 .thumb img{ position: absolute; display: block; max-width: none; object-fit: cover; pointer-events: none; }
 .thumb img{ transform: scale(1); transition: transform .5s cubic-bezier(.22,.61,.36,1); will-change: transform; }
 .case:hover .thumb img, .case:focus-visible .thumb img{ transform: scale(1.05); }
